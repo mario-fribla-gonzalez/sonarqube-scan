@@ -1,0 +1,60 @@
+name: "Sonarqube Scan"
+description: "Run Sonarqube scan on the codebase to analyze code quality and security vulnerabilities."
+author: "Devops Mario Fribla Gonzalez"
+inputs:
+  sonar-project-key:
+    description: 'Key of the SonarQube project'
+    required: true
+  sonar-project-name:
+    description: 'Name of the SonarQube project'
+    required: true
+  sonar-project-version:
+    description: 'Version of the SonarQube project'
+    required: true
+  language:
+    description: "Programming language of the application."
+    required: false
+    default: 'dotnet'
+  sonar-source-encoding:
+    description: 'Source encoding for the SonarQube project (default: UTF-8)'
+    required: false
+    default: 'Windows-1252'
+  test-location-regex:
+    description: 'Regex to locate test files (default: **/test/**)'
+    required: false
+    default: '**/*.Tests'
+  commit-sha:
+    description: 'Commit SHA for the SonarQube analysis'
+    required: true
+    default: '${{ github.sha }}'
+  sonar-host-url:
+    description: 'URL of the SonarQube server'
+    required: false
+  sonar-token:
+    description: 'Token for SonarQube authentication'
+    required: false
+  sonar-logging-level:
+    description: 'Logging level for SonarQube scanner (default: DEBUG)'
+    required: false
+    default: 'info'
+  sonar-branch-enabled:
+    description: 'Enable branch analysis (default: true)'
+    required: false
+    default: 'false'
+  sonar-extra-config:
+      description: 'Extra config for sonar-project.properties'
+      required: false
+  sonar-exclusions:
+    description: 'Patrón de exclusión de archivos para SonarQube'
+    required: false
+    default: '.git/**,.sonar/**,coverage/**,**/bin/**,**/obj/**,release/**'
+  sonar-coverage-exclusions:
+    description: 'Patrón de exclusión de archivos para cobertura SonarQube'
+    required: false
+    default: '**/*.[Tt]est*/**,**/*.[Tt]ests/**,**/Startup.cs,**/Program.cs,**/ConfigureSwaggerOptions.cs'
+runs:
+  using: "node20"
+  main: "dist/index.js"
+branding:
+  color: "green"
+  icon: "check"

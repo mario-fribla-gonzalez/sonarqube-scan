@@ -1,0 +1,65 @@
+{% if sonarHostUrl is defined and sonarHostUrl %}
+sonar.host.url={{ sonarHostUrl }}
+{% endif %}
+{% if sonarToken is defined and sonarToken %}
+sonar.token={{ sonarToken }}
+{% endif %}
+sonar.projectKey={{ sonarProjectKey }}
+sonar.projectName={{ sonarProjectName }}
+{% if artifactVersion is defined %}
+  sonar.projectVersion={{ artifactVersion }}
+{% endif %}
+sonar.sources=.
+sonar.scm.exclusions.disabled=true
+sonar.scm.revision={{ commitSha }}
+
+sonar.links.ci={{ projectUrl }}/-/pipelines
+sonar.links.homepage={{ projectUrl }}
+sonar.links.scm={{ projectUrl }}
+sonar.links.issue={{ projectUrl }}/-/issues
+
+sonar.log.level={{ logLevel }}
+sonar.sourceEncoding={{ sourceEncoding }}
+sonar.scanner.socketTimeout=120
+{% if sonarVerbose %}
+sonar.verbose=false
+{% endif %}
+
+sonar.qualitygate.wait=true
+sonar.qualitygate.timeout=300
+
+{% if sonarCommunityEdition != 'true' %}
+  {% if githubHeadRef is defined %}
+    sonar.pullrequest.key={{ githubRefName }}
+    sonar.pullrequest.branch={{ githubHeadRef }}
+    sonar.pullrequest.base={{ githubBaseRef }}
+  {% elif githubRefName is defined %}
+    sonar.branch.name={{ githubRefName }}
+  {% endif %}
+  {% if githubRefName != defaultBranch %}
+    sonar.newCode.referenceBranch={{ defaultBranch }}
+  {% endif %}
+{% endif %}
+
+{% if testsPathRegex is defined %}
+  # sonar.tests={{ testsPathRegex }}
+{% endif %}
+
+{% if repositoryLanguage == 'typescript' %}
+  sonar.test.inclusions=**/*.spec.ts
+{% endif %}
+
+# Exclusions
+{% set sonar_exclusions = '.git/**,.sonar/**,coverage/**,dist/**,node_modules/**,**/bin/**,**/obj/**,release/**' %}
+{% set sonar_exclusions = sonar_exclusions + ',' + testsPathRegex + '**' |string if testsPathRegex else sonar_exclusions %}
+{% set sonar_exclusions = sonar_exclusions + ',' + sonarExtraConfig|string if sonarExtraConfig else sonar_exclusions %}
+sonar.exclusions={{ sonar_exclusions }}
+sonar.coverage.exclusions={{ '.sonar/**,node_modules/**' }}
+
+sonar.lang.patterns.sql=**/*.sql
+sonar.lang.patterns.plsql=none
+sonar.sql.dialect=mysql
+
+sonar.coverage.jacoco.xmlReportPaths={{ jacocoReportPath }}
+sonar.cs.opencover.reportsPaths=.sonar/coverage/**/coverage*.xml
+sonar.javascript.lcov.reportPaths=.sonar/coverage/lcov.info
