@@ -203,4 +203,6 @@ sonar-logging-level: 'DEBUG'
 Esto proporcionará salida detallada de la ejecución del analizador SonarQube.
 
 ---
-Devops Mario Fribla Gonzalez
+Mario Fribla
+
+***DevOps***
